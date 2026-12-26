@@ -86,7 +86,7 @@ API: `POST /api/register`
 
 ## Деплой на Render
 
-Проект развёрнут как Render Web Service (Node, план Free): репозиторий `funpaykartoxa-cpu/stealthbypass`, ветка `main`.
+Проект развёрнут как Render Web Service (Node, план Free): **https://stealthbypass.onrender.com** (сервис `stealthbypass`, регион Virginia), репозиторий `funpaykartoxa-cpu/stealthbypass`, ветка `main`.
 
 - Build Command: `npm ci && npm run build`
 - Start Command: `npm start` (Next.js слушает `PORT`, который задаёт Render)
@@ -105,6 +105,8 @@ API: `POST /api/register`
 Без `DATABASE_URL` в продакшене регистрация вернёт HTTP 503. Это сделано намеренно: файловое хранилище на Render эфемерное (диск сбрасывается при редеплое и перезапуске), поэтому продакшен-данные должны лежать в Postgres.
 
 Особенности Render Free: сервис засыпает после 15 минут без запросов, первый запрос после сна поднимает его за 30–60 секунд. Rate limit регистрации и входа хранится в памяти процесса и сбрасывается при перезапуске/засыпании.
+
+Проверочный адрес: **https://stealthbypass.onrender.com/test** (без входа перенаправляет на `/login?error=account-required`).
 
 Старый Vercel-проект `stealthbypass` (`https://stealthbypass-fawn.vercel.app`) остаётся на паузе из-за fair-use блокировки команды и как основной адрес не используется.
 
